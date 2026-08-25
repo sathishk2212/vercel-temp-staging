@@ -641,12 +641,6 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
         <a id="mailcta" href="mailto:marketing@tezo.com" class="btn btn-ghostw">Prefer email? Write to us</a>
       </div>
       <p class="ffine">We're holding roughly thirty slots across three days and we'd rather fill them with the right ten than all thirty with anyone.</p>
-      <div class="fmeta">
-        <div><div class="k">Dates</div><div class="v">9–11 Sep 2026</div></div>
-        <div><div class="k">Venue</div><div class="v">Marriott Marquis, NYC</div></div>
-        <div><div class="k">Tezo presence</div><div class="v">Attending only</div></div>
-        <div><div class="k">Slots</div><div class="v">15 minutes</div></div>
-      </div>
     </div>
   </div>
 </section>
@@ -750,13 +744,13 @@ var DEMOS = {
 
 /* People */
 var PEOPLE = {
-  ashish:{name:'Ashish Sharma', role:'Vertical Expert — Banking &amp; Financial Services', mono:'Ashish', li:'REPLACE_LINKEDIN_ASHISH',
+  ashish:{name:'Ashish Sharma', role:'Vertical Expert — Banking &amp; Financial Services', mono:'Ashish', pic:'as.png', li:'https://www.linkedin.com/in/ashish-sharma101/',
     tags:['Fraud &amp; financial crime','Model risk &amp; SR 11-7','Core &amp; digital modernisation','Credit unions'],
     quote:'Show me the last time you proved a live model was still performing, and how long it took to assemble.'},
-  sumeet:{name:'Sumeet Pore', role:'Vertical Expert — Insurance &amp; Risk', mono:'Sumeet', li:'REPLACE_LINKEDIN_SUMEET',
+  sumeet:{name:'Sumeet Pore', role:'Vertical Expert — Insurance &amp; Risk', mono:'Sumeet', pic:'s.png', li:'https://www.linkedin.com/in/sumeet-pore-0094933/',
     tags:['Underwriting &amp; submissions','Claims automation','Pricing &amp; deal-to-cash','NAIC &amp; state AI rules'],
     quote:'Name one AI initiative whose return was measured against a baseline agreed before it started.'},
-  alapan:{name:'Alapan Sur', role:'SVP — Delivery, Technology &amp; Operations', mono:'Alapan', li:'REPLACE_LINKEDIN_ALAPAN',
+  alapan:{name:'Alapan Sur', role:'SVP — Delivery, Technology &amp; Operations', mono:'Alapan', pic:'a.png', li:'https://www.linkedin.com/in/alapans/',
     tags:['Getting AI into production','Quality engineering at scale','Platform &amp; cloud','Delivery that doesn\'t slip'],
     quote:'The demo works. Tell me what\'s actually blocking the launch ... I\'ve probably unblocked it before.'}
 };
@@ -1041,10 +1035,9 @@ function renderPeople(p){
   $('[data-list="people"]').innerHTML = order.map(function(k,i){
     var m = PEOPLE[k];
     return '<article class="pcard rv in'+(i===0?' lead':'')+'" data-who="'+k+'">'
-      + (i===0 ? '<span class="leadflag">Start with him</span>' : '')
       + '<div class="pphoto">'
-      /* SWAP HEADSHOT: replace the <span class="mono"> with <img src="'+k+'.jpg" alt="'+m.name+'"> (16:10 crop, min 640x400) */
-      + '<span class="mono">'+m.mono+'</span></div>'
+      + '<img src="'+m.pic+'" alt="'+m.name+'" loading="lazy">'
+      + '</div>'
       + '<div class="pbody"><h3>'+m.name+'</h3><div class="prole">'+m.role+'</div>'
       + '<div class="ptalk">Talk to him about</div>'
       + '<div class="ptags">'+m.tags.map(function(t){return '<span class="ptag">'+t+'</span>';}).join('')+'</div>'
