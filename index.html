@@ -115,6 +115,42 @@ h2 .hl{color:var(--blue)} h2 .hr{color:var(--red)}
 .gatefoot{margin-top:26px;font-size:13.5px;color:#7a7593}
 .gatefoot b{color:#a9a4c4}
 
+/* ---------- booking modal ---------- */
+.bk{position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;padding:24px 18px;
+  background:rgba(0,0,0,.82);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .26s ease}
+.bk.show{opacity:1;pointer-events:auto}
+.bkbox{background:#141420;border:1px solid var(--line);border-radius:var(--r-lg);width:100%;max-width:860px;max-height:92vh;display:flex;flex-direction:column;
+  box-shadow:0 40px 100px rgba(0,0,0,.6);position:relative;overflow:hidden;transform:translateY(12px);transition:transform .26s ease}
+.bk.show .bkbox{transform:none}
+.bkclose{position:absolute;top:14px;right:14px;z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);cursor:pointer;font-size:20px;line-height:1;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.bkclose:hover{background:var(--lilac-soft);color:var(--lilac)}
+.bkclose:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.bkhead{padding:30px 34px 22px;border-bottom:1px solid var(--line);flex-shrink:0}
+.bkhead .eyebrow{padding-right:52px;margin-bottom:10px}
+.bkhead h3{font-family:'Inter';font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.032em;line-height:1.18;margin-bottom:10px;max-width:22ch;color:#fff}
+.bkhead p{font-size:15.5px;color:var(--ink-soft);line-height:1.6;max-width:60ch}
+.bkhead p b{color:#fff}
+.bkframe{flex:1;min-height:380px;overflow:auto;background:var(--tint2)}
+.bkframe iframe{width:100%;height:100%;min-height:520px;border:0;display:block;background:#fff}
+.bkstub{padding:44px 34px;text-align:center}
+.bkstub .ic{font-size:30px;margin-bottom:14px}
+.bkstub h4{font-family:'Inter';font-size:17px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;color:#fff}
+.bkstub p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:46ch;margin:0 auto}
+.bkstub code{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:13px;color:var(--lilac)}
+.bkfoot{padding:16px 34px;border-top:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap;align-items:center;
+  font-family:'Inter';font-size:13.5px;font-weight:700;flex-shrink:0;background:#141420}
+.bkfoot a{color:var(--lilac);text-decoration:none}
+.bkfoot a:hover{text-decoration:underline}
+.bkfoot a.alt{color:var(--ink-faint);margin-left:auto}
+@media(max-width:640px){
+  .bkbox{max-height:96vh}
+  .bkhead{padding:24px 20px 16px} .bkhead .eyebrow{padding-right:48px;font-size:10.5px;letter-spacing:.18em}
+  .bkhead h3{font-size:22px} .bkhead p{font-size:14.5px}
+  .bkfoot{padding:14px 20px;gap:12px}
+  .bkfoot a.alt{margin-left:0}
+}
+
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(0,0,0,.92);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .2s}
 .nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.5)}
@@ -402,7 +438,7 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
     </span>
     <span class="eyebrow">FinovateFall 2026 · 9–11 September · New York</span>
     <h2 id="gatetitle">Before we start ... <span class="hr">which seat is yours?</span></h2>
-    <p class="gsub">Two thousand people will read the same brochure this week and almost none of it will be about their actual Monday. <b>Pick the seat you sit in</b> and this page rewrites itself around your problem. Takes one click, and you can change it any time.</p>
+    <p class="gsub">Two thousand people will read the same brochure this week and almost none of it will be about their actual Monday. <b>Pick the seat you sit in</b> ... bank, credit union or carrier, the seat matters more than the letterhead ... and this page rewrites itself around your problem. One click, changeable any time.</p>
     <div class="gategrid" id="gategrid"></div>
     <p class="gatefoot">Nothing is stored about you, nothing is sent anywhere. <b>It just changes what you read.</b></p>
   </div>
@@ -431,7 +467,7 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
       <a href="#people">Who to find</a>
     </div>
     <div class="navcd" id="navcd"><b id="navcdnum">—</b> <span id="navcdlbl">to Finovate</span></div>
-    <a href="#book" class="btn btn-red">Book 15 minutes</a>
+    <button type="button" class="btn btn-red" data-book>Book 15 minutes</button>
   </div>
 </nav>
 
@@ -445,10 +481,10 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
         <p class="hkicker" data-slot="hero.kicker">Let's talk about what actually survives contact with production.</p>
         <p class="lead" data-slot="hero.lead">Three of us, three days, and about thirty conversations to spend well. We'd like one of them to be yours.</p>
         <div class="hctas">
-          <a href="#book" class="btn btn-red">Book 15 minutes <span class="arw">→</span></a>
+          <button type="button" class="btn btn-red" data-book>Book 15 minutes <span class="arw">→</span></button>
           <a href="#questions" class="btn btn-ghostw" data-slot="hero.cta2">Skip the pitch, pick your topic</a>
         </div>
-        <p class="hfine">Slots go through the Finovate <b>ConnectMe</b> app. No deck, nothing to sit through ... you choose what we talk about, and we'll only open a laptop if you ask us to.</p>
+        <p class="hfine">Pick a slot, leave your details, and we'll confirm it and add you on <b>ConnectMe</b>. No deck, nothing to sit through ... you choose the topic, and we'll only open a laptop if you ask us to.</p>
       </div>
 
       <aside class="cdwrap" role="timer" aria-live="off">
@@ -493,7 +529,7 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
       <div class="card nbcard rv"><span class="qnum">04</span><h3>It doesn't have to be ours to assure it</h3><p>Most of what we validate, we didn't build. That independence isn't a limitation ... it's precisely what makes the answer worth having.</p></div>
     </div>
     <div class="bigline rv">
-      <p>We don't sell you the AI. <span class="hr">We make sure it still works.</span></p>
+      <p>We don't just sell you the AI. <span class="hr">We make sure it still works.</span></p>
       <p class="k">Independent model assurance, quality engineering and delivery for banks, credit unions and insurers.</p>
     </div>
   </div>
@@ -537,7 +573,7 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
           <div class="dbli"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Pen-writable matte stock.</b> Because a scorecard you can't write on is a flyer.</div></div>
           <div class="dbli"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Useful whether or not you ever speak to Tezo again.</b> That's rather the point of it.</div></div>
         </div>
-        <a href="#book" class="btn btn-blue" style="margin-top:26px">Ask one of us for a set <span class="arw">→</span></a>
+        <button type="button" class="btn btn-blue" data-book style="margin-top:26px">Ask one of us for a set <span class="arw">→</span></button>
       </div>
       <div class="rv">
         <div class="dbmock" aria-hidden="true">
@@ -568,13 +604,6 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
       <p class="sub" data-slot="people.sub">You get the person who does the work, not a badge-scanner who forwards you on.</p>
     </div>
     <div class="pgrid" data-list="people"></div>
-    <div class="spotus rv">
-      <span class="ic">👀</span>
-      <div>
-        <h4>How to spot us</h4>
-        <p>No booth, no branded polo, no lanyard-flipping. We'll be the ones asking a question instead of answering one ... usually somewhere between the AI &amp; Innovation stage and the coffee. Or just book a slot and skip the treasure hunt entirely.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -607,10 +636,10 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
     <div class="rv">
       <span class="eyebrow">9–11 September · Marriott Marquis Times Square</span>
       <h2 data-slot="final.head">Fifteen minutes. <span class="hr">Bring the thing that's stuck.</span></h2>
-      <p class="sub" data-slot="final.sub">Slots go into the Finovate <b>ConnectMe</b> app, which is where everyone at the show is already scheduling. If you'd rather not use it, email us and we'll work around your agenda.</p>
+      <p class="sub" data-slot="final.sub">Pick a time that suits your agenda and leave us your details.</p>
       <div class="fctas">
-        <a href="REPLACE_CONNECTME_URL" class="btn btn-red" target="_blank" rel="noopener">Book on ConnectMe <span class="arw">→</span></a>
-        <a id="mailcta" href="mailto:REPLACE_EMAIL@tezo.com" class="btn btn-ghostw">Can't use ConnectMe? Email us</a>
+        <button type="button" class="btn btn-red" data-book>Pick a slot <span class="arw">→</span></button>
+        <a id="mailcta" href="mailto:marketing@tezo.com" class="btn btn-ghostw">Prefer email? Write to us</a>
       </div>
       <p class="ffine">We're holding roughly thirty slots across three days and we'd rather fill them with the right ten than all thirty with anyone.</p>
       <div class="fmeta">
@@ -647,6 +676,23 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
   </div>
 </footer>
 
+<!-- ================= BOOKING MODAL ================= -->
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bktitle">
+  <div class="bkbox">
+    <button class="bkclose" id="bkclose" aria-label="Close booking window">&times;</button>
+    <div class="bkhead">
+      <span class="eyebrow">FinovateFall 2026 · 9–11 September · Marriott Marquis</span>
+      <h3 id="bktitle">Fifteen minutes, on your terms.</h3>
+      <p>Pick a slot and leave your details. We'll confirm it and add you on <b>ConnectMe</b> so it lands in your show planner alongside everything else ... <b>no deck, nothing to sit through.</b></p>
+    </div>
+    <div class="bkframe" id="bkframe"></div>
+    <div class="bkfoot">
+      <a id="bkopen" href="https://outlook.office.com/book/SeeyouatFinovateFall2026@Technovert.com/?ismsaljsauthenabled" target="_blank" rel="noopener">Open the booking page in a new tab ↗</a>
+      <a class="alt" id="bkmail" href="mailto:marketing@tezo.com">Nothing fits? Email us</a>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -657,15 +703,15 @@ footer{background:#0d0b16;color:#7a7593;padding:52px 0 40px;font-size:14px}
 var EVENT_START = '2026-09-09T13:05:00Z';   // Tue 9 Sep 2026, 9:05am ET
 var EVENT_END   = '2026-09-11T22:00:00Z';   // Thu 11 Sep 2026, 6:00pm ET
 var STORE_KEY   = 'tezo_ff26_persona';
+/* Microsoft Bookings page for FinovateFall 2026. */
+var BOOKINGS_URL = 'https://outlook.office.com/book/SeeyouatFinovateFall2026@Technovert.com/?ismsaljsauthenabled';
 
 /* Icons for the gate cards */
 var ICONS = {
   tech:'<path d="M4 17l6-6-6-6M12 19h8"/>',
   data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>',
   risk:'<path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
-  digital:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M13 14h4"/>',
-  community:'<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/>',
-  insurance:'<path d="M12 3l8 3v5.5c0 4.4-3.3 8.2-8 9.5-4.7-1.3-8-5.1-8-9.5V6l8-3z"/><path d="M12 8v5M12 16h.01"/>'
+  digital:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M13 14h4"/>'
 };
 
 /* Shared asset pool ... swap the hrefs once, used by every persona */
@@ -718,6 +764,8 @@ var PEOPLE = {
 
 /* Constant FAQs, appended after the persona-specific ones */
 var FAQ_COMMON = [
+  {q:'We\'re a credit union / a carrier, not a big bank. Are we in the right place?',
+   a:'Yes. We sorted this page by the seat you sit in rather than the letterhead above the door, because a Head of Fraud at a $900M credit union and one at a top-20 bank are worried about almost identical things ... only the resourcing differs. Community institutions and insurers are both squarely in what we do; <b>pick the door that matches your job</b> and the content will fit.'},
   {q:'Is this going to turn into a pitch?',
    a:'We open with a question and we don\'t bring a deck. If what you describe isn\'t something we\'re good at, we\'ll say so and probably point you at someone who is. That costs us nothing, and it\'s the only reason anyone takes a second meeting.'},
   {q:'I\'m not buying anything this year. Still worth meeting?',
@@ -727,7 +775,7 @@ var FAQ_COMMON = [
 ];
 
 /* ============================================================
-   THE SIX PERSONAS
+   THE FOUR PERSONAS
    ============================================================ */
 var PERSONAS = {
 
@@ -735,17 +783,17 @@ var PERSONAS = {
 tech:{
   short:'Technology & Transformation',
   title:'Technology &amp; Transformation',
-  who:'CIO, CTO, CDO, Head of Engineering or Architecture',
+  who:'CIO, CTO, CDO or Head of Engineering — at a bank, credit union or carrier',
   hero:{
     kicker:'Let\'s talk about what actually survives contact with production.',
-    lead:'You\'ll watch a great many things work beautifully this week. The harder question is which of them still work in December ... on your estate, at your volumes, with your data. That\'s the conversation we came for. <b>Fifteen minutes, no deck.</b>',
+    lead:'You\'ll watch a great many things work beautifully this week. The harder question is which of them still work in December ... on your estate, at your volumes, with your data. And if most of your AI arrives inside somebody else\'s product, that question gets harder rather than easier. <b>Fifteen minutes, no deck.</b>',
     cta2:'Skip the pitch, talk production'
   },
   approachSub:'Not launch day ... the six months after it, when the integration that demoed cleanly is quietly failing on three percent of records and nobody owns the number.',
   statsHead:'Four numbers about the distance between demoed and deployed.',
   stats:[
     {v:'40%+', p:'of agentic AI projects will be scrapped before the end of 2027.', s:'Gartner, June 2025'},
-    {v:'34', p:'of Bank of America\'s 300+ approved AI use cases are fully implemented. 114 are generative.', s:'Banking Dive, July 2026 (Q2 earnings)'},
+    {v:'34', p:'of Bank of America\'s 300+ approved AI use cases are fully implemented. The largest AI budget in US banking has 34 live ... the bar is lower than the noise suggests.', s:'Banking Dive, July 2026 (Q2 earnings)'},
     {v:'0', p:'transaction counts published by Visa, Mastercard or Amex — and all three have shipped agentic commerce rails.', s:'PYMNTS, August 2026'},
     {v:'42%', p:'of senior executives have never measured the outcome of any AI programme they funded.', s:'Capgemini World Insurance Report 2026, n=344'}
   ],
@@ -757,7 +805,7 @@ tech:{
      b:'We build and we assure. Not a product to install ... engineering plus quality engineering that make AI and the wider estate hold up in production.'},
     {p:'The approved-versus-live gap',
      q:'"How many AI initiatives are approved in your organisation right now, and how many are actually serving customers?"',
-     f:'"What\'s sitting in the gap ... integration, data, governance, or simply nobody\'s job?"',
+     f:'"What\'s sitting in the gap ... integration, data, governance, or simply nobody\'s job? And how much of it arrived inside a vendor product rather than being built?"',
      n:'The two numbers are rarely close, and the reason is rarely technical.',
      b:'The gap is usually evidence rather than engineering. We help close it with a definition of done that Finance and Risk will both sign.'},
     {p:'The 2am question',
@@ -773,8 +821,8 @@ tech:{
   faqs:[
     {q:'We already have an MLOps stack. What would you add?',
      a:'Usually not tooling. What tends to be missing is <b>independent</b> evidence ... someone outside the build team defining what "still working" means and testing for it on a cadence. If your stack already produces that, and someone outside the team signs it, you don\'t need us.'},
-    {q:'Would you work on systems you didn\'t build?',
-     a:'Most of what we assure, we didn\'t build. That\'s rather the point ... the whole value of the answer depends on it coming from somewhere other than the team whose work is being judged.'}
+    {q:'Most of our AI arrives inside our core or a vendor product. Can you even help with that?',
+     a:'That is exactly the case where independence earns its keep, and it is the most common shape we see at community banks and credit unions. We assess models we didn\'t build and can\'t see the source of, working from outputs and your own data ... and the result is something you can put in front of an examiner, or in front of the vendor.'}
   ],
   lead:'alapan'
 },
@@ -783,7 +831,7 @@ tech:{
 data:{
   short:'Data & AI',
   title:'Data &amp; AI',
-  who:'Chief Data Officer, Chief AI Officer, Head of ML or Analytics',
+  who:'Chief Data Officer, Chief AI Officer, Head of ML or Analytics — banking or insurance',
   hero:{
     kicker:'Let\'s talk about the models that passed validation and then quietly stopped being right.',
     lead:'Your models were correct on the day they shipped. What we\'d like fifteen minutes for is how you\'d know, <b>today</b>, whether they still are ... and how long it would take to prove it to someone who wasn\'t asking politely.',
@@ -831,7 +879,7 @@ data:{
 risk:{
   short:'Risk, Fraud & Financial Crime',
   title:'Risk, Fraud &amp; Financial Crime',
-  who:'Head of Fraud, Financial Crime, BSA/AML, Model Risk or Compliance',
+  who:'Fraud, Financial Crime, BSA/AML, Model Risk or Compliance — bank, credit union or carrier',
   hero:{
     kicker:'Let\'s talk about what you\'d have to produce if the question came on a Monday.',
     lead:'Annual validation says the model was right in March. Examiners, boards and bad actors all work to a shorter clock than that. <b>Fifteen minutes</b> on what continuous evidence would look like in your shop ... and how fast you could actually assemble it today.',
@@ -843,11 +891,11 @@ risk:{
     {v:'$20.9bn', p:'lost to reported US internet crime in 2025 across 1,008,597 complaints, up 26% year on year.', s:'FBI IC3 2025 Internet Crime Report'},
     {v:'April 2027', p:'is when the 2026 IC3 figure lands. Until then, every fraud business case in the country quotes a number from 2025.', s:'FBI IC3 publication cycle'},
     {v:'~60%', p:'of organisations that put agentic AI into production set no baseline and no definition of success.', s:'Datos Insights, June 2026 (life, annuity &amp; benefits carriers)'},
-    {v:'40%+', p:'of agentic AI projects will be scrapped before the end of 2027.', s:'Gartner, June 2025'}
+    {v:'12', p:'states piloting the NAIC AI Systems Evaluation Tool. On the banking side, SR 26-2 rewrote the model-risk expectations this year.', s:'NAIC CIPR, March 2026'}
   ],
   questions:[
     {p:'The one we\'d open with',
-     q:'"If your board or a regulator asked you to prove your fraud models are performing as intended right now ... not last quarter ... how long would that take?"',
+     q:'"If your board or a regulator asked you to prove your models are performing as intended right now ... not last quarter ... how long would that take?"',
      f:'"And would the answer be a report, or a project?"',
      n:'Uncomfortable in the useful way. That\'s the intention.',
      b:'Independent validation and continuous assurance mapped to SR 11-7 and the 2026 rewrite, producing an evidence pack rather than a promise.'},
@@ -856,16 +904,16 @@ risk:{
      f:'"Has anyone ever deliberately tested for it, or is it a known unknown you\'ve learned to live with?"',
      n:'We keep a list of six. We\'d be interested to know whether yours is on it.',
      b:'Adversarial testing against named failure modes, so the thing you fear becomes something you have evidence about.'},
-    {p:'The succession question',
-     q:'"When a model is retired or replaced, who checks that the thing replacing it is actually better ... and against what?"',
-     f:'"Was the comparison agreed before the swap, or reconstructed afterwards?"',
-     n:'Model replacement is where a surprising amount of performance quietly goes missing.',
-     b:'Champion-challenger evidence that stands up later, agreed before the switch rather than assembled to justify it.'}
+    {p:'The vendor question',
+     q:'"Which of your vendors could tell you, today, how their model is performing on your book specifically ... not their book across every client, yours?"',
+     f:'"And if a regulator asked you the same thing about that vendor\'s model, whose answer would it be?"',
+     n:'A fair question to put to a vendor, and a revealing one. Most institutions have never asked it in writing.',
+     b:'Independent assessment of models you didn\'t build and can\'t see inside ... which often makes an existing investment defensible rather than replacing it.'}
   ],
   demos:['fraud','assurance','assess'],
   demosHead:'Three things that run. <span class="hl">Ninety seconds each, on a laptop, in a hallway.</span>',
   demosNote:'If you only have time for one, make it the harness. Every other conversation we have with your seat eventually comes back to it.',
-  resources:['benchmark','sr','fraudassess','pov'],
+  resources:['benchmark','sr','naic','fraudassess'],
   faqs:[
     {q:'How would this sit alongside our model validation function?',
      a:'Beside it, never instead of it. Validation answers "was this built correctly?" on a cycle. What we add is the continuous read between those cycles ... and, when it helps, an independent second pair of eyes your examiners can see is genuinely independent.'},
@@ -879,7 +927,7 @@ risk:{
 digital:{
   short:'Digital, Product & Growth',
   title:'Digital, Product &amp; Growth',
-  who:'Head of Digital Banking, Product, CX, Deposits or Lending Growth',
+  who:'Digital, Product, CX, Deposits or Lending Growth — and the same seats at carriers and MGAs',
   hero:{
     kicker:'Let\'s talk about the thing on your roadmap that\'s stuck between "the demo works" and "we can launch it".',
     lead:'There\'s always one. Usually it isn\'t the model ... it\'s the edge cases, the evidence, or the person who has to sign. <b>Fifteen minutes</b> on which one it is, and what it would take to unblock before the year turns.',
@@ -891,7 +939,7 @@ digital:{
     {v:'0', p:'transaction counts published by Visa, Mastercard or Amex — and all three have shipped agentic commerce rails.', s:'PYMNTS, August 2026'},
     {v:'34', p:'of Bank of America\'s 300+ approved AI use cases are fully implemented. The rest are approved, not live.', s:'Banking Dive, July 2026 (Q2 earnings)'},
     {v:'$20.9bn', p:'lost to reported US internet crime in 2025, up 26% year on year. Every new journey is also a new surface.', s:'FBI IC3 2025 Internet Crime Report'},
-    {v:'$298bn', p:'total stablecoin market capitalisation in August 2026, against a $2 trillion 2028 forecast still on the table.', s:'rwa.xyz; Standard Chartered via PYMNTS'}
+    {v:'42%', p:'of senior executives have never measured the outcome of any AI programme they funded. The launches happened; the reckoning didn\'t.', s:'Capgemini World Insurance Report 2026, n=344'}
   ],
   questions:[
     {p:'The one we\'d open with',
@@ -904,124 +952,28 @@ digital:{
      f:'"How long has it been stuck, and what would have to be true for it to move?"',
      n:'We ask everyone this. The answers cluster into about four shapes, and three of them are fixable.',
      b:'We\'ve usually unblocked that exact shape before ... often by producing the evidence the sign-off was waiting for.'},
-    {p:'The wrong-answer question',
-     q:'"When an AI-assisted journey gives a customer the wrong answer, how do you find out ... and how fast can you stop it becoming a pattern?"',
-     f:'"Does that path exist today, or would you be building it during the incident?"',
-     n:'Complaint volume is a lagging indicator, and an expensive one.',
-     b:'Monitoring and rollback paths designed for probabilistic systems, built before you need them rather than during.'}
+    {p:'The autonomy question',
+     q:'"A year from now, what share of your decisions — lending, servicing, onboarding, claims, whichever you own — will be made end to end by a machine with no human review?"',
+     f:'"And which decision type gets there first?"',
+     n:'The second answer names the process. That\'s usually the more interesting half of the conversation.',
+     b:'Decision accelerators with the explainability and audit trail that make autonomy defensible rather than merely fast.'}
   ],
   demos:['underwriting','d2c','assurance'],
   demosHead:'Three things that run. <span class="hl">Ninety seconds each, on a laptop, in a hallway.</span>',
-  demosNote:'We\'ll spend more of the fifteen minutes on your roadmap than on ours ... the blocker is the interesting part, not our screens.',
-  resources:['pov','readiness','qe2026','banking'],
+  demosNote:'Agentic Claims Intelligence is on the same laptop if claims or servicing is your patch ... just say so. Either way we\'ll spend more of the fifteen minutes on <b>your</b> roadmap than on our screens ... the blocker is the interesting part.',
+  resources:['pov','insurance','readiness','banking'],
   faqs:[
     {q:'We\'re not doing AI in the customer journey yet.',
      a:'Then this is the cheap moment. Deciding what you\'ll measure and what you won\'t ship costs almost nothing now, and a great deal once something is live and someone is defending it. Half of the useful conversations we have are with teams who haven\'t started.'},
     {q:'Isn\'t assurance just a slowdown? We\'re measured on velocity.',
      a:'It is when it arrives at the end, as a gate. It isn\'t when the definition of done is agreed up front, because the sign-off stops being a negotiation. The teams we work with usually ship <b>fewer</b> things and launch them faster.'}
   ],
-  lead:'ashish'
-},
-
-/* ---------- 5 · COMMUNITY BANKS & CREDIT UNIONS ---------- */
-community:{
-  short:'Community Banks & Credit Unions',
-  title:'Community Banks &amp; Credit Unions',
-  who:'CEO, COO, EVP, or Head of Technology at a community institution',
-  hero:{
-    kicker:'Let\'s talk about doing this without the AI team you don\'t have.',
-    lead:'You\'re being sold the same AI as the trillion-dollar banks, often by the same vendors, with a fraction of the people to make it work or check it afterwards. <b>Fifteen minutes</b> on what\'s genuinely worth doing at your size ... and what to leave alone this year.',
-    cta2:'Skip the pitch, talk lean teams'
-  },
-  approachSub:'Not the roadmap the vendor showed you ... the year afterwards, when the model inside somebody else\'s product is making decisions about your members and nobody in the building can explain how.',
-  statsHead:'Four numbers worth knowing before you sign anything this week.',
-  stats:[
-    {v:'34', p:'of Bank of America\'s 300+ approved AI use cases are fully implemented. The largest AI budget in US banking has 34 live. The bar is lower than the noise suggests.', s:'Banking Dive, July 2026 (Q2 earnings)'},
-    {v:'4,250', p:'federally insured credit unions at Q1 2026, down 161 in twelve months. Scale pressure is not hypothetical.', s:'NCUA Q1 2026 data, June 2026'},
-    {v:'40%+', p:'of agentic AI projects will be scrapped before the end of 2027. Some of them will be yours if the baseline isn\'t set first.', s:'Gartner, June 2025'},
-    {v:'$20.9bn', p:'lost to reported US internet crime in 2025, up 26% year on year. The attackers do not scale their effort to your asset size.', s:'FBI IC3 2025 Internet Crime Report'}
-  ],
-  questions:[
-    {p:'The one we\'d open with',
-     q:'"You\'re buying AI inside your core and inside your fraud vendor\'s product. When it makes a bad decision, who at your institution can explain why?"',
-     f:'"And would your examiner accept that answer?"',
-     n:'This is the single most common gap we find at community institutions, and it isn\'t anyone\'s fault.',
-     b:'Independent assurance of AI you didn\'t build ... typically the highest-value thing a lean team can buy, because it needs no new headcount.'},
-    {p:'The vendor question',
-     q:'"Which of your vendors could tell you, today, how their model is performing on your members specifically?"',
-     f:'"Not their book across all clients. Yours."',
-     n:'It is a fair question to put to a vendor, and a revealing one.',
-     b:'We help you ask it properly, and read the answer ... which often makes an existing investment defensible rather than replacing it.'},
-    {p:'The practical one',
-     q:'"What\'s the one manual process eating the most hours a week right now?"',
-     f:'"Would fixing it actually need new software, or just the discipline to measure it first?"',
-     n:'Reasonably often, the answer is the second one. We\'ll say so.',
-     b:'Measurement first, build second ... and sometimes the honest recommendation is that you don\'t need to build anything.'}
-  ],
-  demos:['fraud','assess','assurance'],
-  demosHead:'Three things that run. <span class="hl">Ninety seconds each, on a laptop, in a hallway.</span>',
-  demosNote:'None of this needs you to hire a data science team. If the honest answer for your size is "not yet", we\'ll give you that answer for free and it will still have been worth the coffee.',
-  resources:['readiness','benchmark','sr','pov'],
-  faqs:[
-    {q:'We\'re small. Are we too small to be interesting to you?',
-     a:'No, and we\'d rather say what is true than flatter you: the work looks different at your size. It is usually scoped, short and focused on the two or three decisions that carry real consequence, rather than a programme. If your situation genuinely needs something we don\'t do, we\'ll tell you in the fifteen minutes.'},
-    {q:'Most of our AI arrives through our core provider. Can you even help with that?',
-     a:'That is precisely the case where independence earns its keep. We assess models we didn\'t build and can\'t see the source of, using the outputs and your own data ... and the result is something you can put in front of an examiner, or in front of the vendor.'}
-  ],
-  lead:'ashish'
-},
-
-/* ---------- 6 · INSURANCE ---------- */
-insurance:{
-  short:'Insurance',
-  title:'Insurance',
-  who:'Carrier, MGA or broker leader — P&amp;C, life, health or specialty',
-  hero:{
-    kicker:'Let\'s talk about the decision you\'d have to defend.',
-    lead:'Underwriting, claims, pricing ... whichever you own, the pressure is the same: decide faster, and be able to show your work afterwards. <b>Fifteen minutes</b> on where those two pull against each other in your shop, and what actually closes the gap.',
-    cta2:'Skip the pitch, talk decisions'
-  },
-  approachSub:'Not the model that scores the risk ... the file somebody pulls eighteen months later, wanting to know why that decision was made and who agreed it was reasonable.',
-  statsHead:'Four numbers from your side of the industry, not the banking side.',
-  stats:[
-    {v:'42%', p:'of senior insurance executives have never measured the outcome of any AI programme they funded.', s:'Capgemini World Insurance Report 2026, n=344'},
-    {v:'~60%', p:'of carriers who deployed agentic AI did so with no baseline and no definition of success. Around 75% now have it in production.', s:'Datos Insights, June 2026'},
-    {v:'90% / 25%', p:'say the workforce has to be rebuilt around AI, versus those who have taken any tangible step.', s:'Deloitte 2026 Global Insurance Outlook'},
-    {v:'12', p:'states piloting the NAIC AI Systems Evaluation Tool. Several already require insurers to document AI-assisted decisions.', s:'NAIC CIPR, as of March 2026'}
-  ],
-  questions:[
-    {p:'The one we\'d open with',
-     q:'"By June next year, will you be able to name one AI initiative whose return was measured against a baseline agreed before it started, and signed off by Finance?"',
-     f:'"And if not that one, which initiative would you want it to be?"',
-     n:'The answer sorts the room into three quite different conversations.',
-     b:'Measurement before build ... setting the baseline while it can still be agreed honestly, rather than reconstructed under pressure.'},
-    {p:'The regulator question',
-     q:'"If a regulator asked you to show your work on a decision an AI system helped make, could you produce it in a week?"',
-     f:'"Would that be retrieval, or reconstruction?"',
-     n:'"Ask me again in June" is an honest answer, and a booked follow-up.',
-     b:'Decision integrity ... retrievable justification and consistency review, built to survive the file being pulled long afterwards.'},
-    {p:'The autonomy question',
-     q:'"A year from now, what share of your decisions — claims, underwriting, servicing, whichever you own — will be made end to end by a machine with no human review?"',
-     f:'"And which decision type gets there first?"',
-     n:'The second answer names the process, which is usually the more interesting half.',
-     b:'Underwriting and claims accelerators with the explainability and audit trail that make autonomy defensible rather than merely fast.'}
-  ],
-  demos:['claims','underwriting','assurance'],
-  demosHead:'Three things that run. <span class="hl">Ninety seconds each, on a laptop, in a hallway.</span>',
-  demosNote:'Deal-to-Cash &amp; Pricing is on the same laptop if pricing is your patch ... just say so and we\'ll open that one instead. <b>We\'ll spend more time on your book than on our screens.</b>',
-  resources:['insurance','naic','pov','benchmark'],
-  faqs:[
-    {q:'We\'re not a bank. Why is Tezo even at Finovate?',
-     a:'Fair question, and the honest answer is that FinovateFall is a banking room ... which is exactly why we\'d rather book fifteen minutes with you than hope to bump into you between sessions. A good deal of our BFSI work is insurance, and the assurance problem is identical on both sides ... only the regulator changes.'},
-    {q:'Do you replace our policy admin or claims platform?',
-     a:'No. We work around and on top of what you already run ... and a fair amount of what we do is making an existing investment defensible rather than arguing for a new one.'}
-  ],
   lead:'sumeet'
 }
 
 }; /* end PERSONAS */
 
-var ORDER = ['tech','data','risk','digital','community','insurance'];
+var ORDER = ['tech','data','risk','digital'];
 
 /* ============================================================
    RENDER
@@ -1144,18 +1096,19 @@ function apply(id){
   setSlot('demos.note', p.demosNote);
   setSlot('people.sub', 'You get the person who does the work, not a badge-scanner who forwards you on. For your seat, we\'d start you with the first one ... though any of the three will do.');
   setSlot('res.sub', 'We\'d rather you arrived sceptical and briefed than curious and cold. Everything here is ungated ... none of it costs you an email address.');
-  setSlot('final.sub', 'Slots go into the Finovate <b>ConnectMe</b> app, which is where everyone at the show is already scheduling. If you\'d rather not use it, email us and we\'ll work around your agenda.');
+  setSlot('final.sub', 'Pick a time that suits your agenda and leave us your details. We\'ll confirm the slot and add you on <b>ConnectMe</b>, so it sits in your show planner with everything else. If nothing on the calendar fits, email us and we\'ll work around you.');
 
   renderStats(p); renderQuestions(p); renderDemos(p);
   renderResources(p); renderPeople(p); renderFaqs(p); renderSources(p);
 
   /* persona-aware mailto so replies arrive pre-segmented */
-  var mail = $('#mailcta');
-  if (mail){
-    mail.href = 'mailto:REPLACE_EMAIL@tezo.com'
+  var mail = $('#mailcta'), bkmail = $('#bkmail');
+  [mail, bkmail].forEach(function(mail){
+    if (!mail) return;
+    mail.href = 'mailto:marketing@tezo.com'
       + '?subject=' + encodeURIComponent('FinovateFall 2026 — 15 minutes (' + p.short + ')')
       + '&body=' + encodeURIComponent('Hi Tezo,\n\nI\'m at FinovateFall and I\'d like to grab 15 minutes.\n\nName:\nCompany:\nRole:\nBest day/time:\nThe thing that\'s stuck:\n\nThanks');
-  }
+  });
 
   /* reflect in the URL so the view is shareable and trackable */
   try{
@@ -1263,7 +1216,7 @@ window.addEventListener('resize', function(){
       var day = Math.min(3, Math.floor((now-startMs)/86400000)+1);
       label.textContent = 'Day '+day+' of 3 · happening now';
       liveState('We’re on the floor right now.',
-        'Marriott Marquis Times Square · <b>Same-day slots</b> are the ones that actually get used. Message us on ConnectMe and we’ll find fifteen minutes today.',
+        'Marriott Marquis Times Square · <b>Same-day slots</b> are the ones that actually get used. Pick one below and we’ll find fifteen minutes today.',
         'LIVE','Day '+day+' of 3');
       return true;
     }
@@ -1315,6 +1268,34 @@ if (!initial){
 if (initial){ apply(initial); }
 else { apply('tech'); }
 openGate();   /* hard gate: always ask on every load, even if a persona is remembered */
+
+/* ---------- booking modal ---------- */
+var bk = $('#bk'), bkLastFocus = null;
+function buildBookingFrame(){
+  var host = $('#bkframe');
+  if (host.getAttribute('data-built')) return;
+  host.innerHTML = '<iframe src="'+BOOKINGS_URL+'" title="Book fifteen minutes with Tezo at FinovateFall 2026" loading="lazy"></iframe>';
+  host.setAttribute('data-built','1');
+}
+function openBooking(){
+  bkLastFocus = document.activeElement;
+  buildBookingFrame();
+  bk.classList.add('show');
+  document.body.classList.add('locked');
+  $('#bkclose').focus();
+}
+function closeBooking(){
+  bk.classList.remove('show');
+  if (!$('#gate').classList.contains('show')) document.body.classList.remove('locked');
+  if (bkLastFocus && bkLastFocus.focus) bkLastFocus.focus();
+}
+$$('[data-book]').forEach(function(b){ b.addEventListener('click', openBooking); });
+$('#bkclose').addEventListener('click', closeBooking);
+bk.addEventListener('click', function(e){ if (e.target === bk) closeBooking(); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && bk.classList.contains('show')) closeBooking();
+});
+$('#bkopen').href = BOOKINGS_URL;
 
 $('#pswitch').addEventListener('click', openGate);
 $('#footswitch').addEventListener('click', function(e){ e.preventDefault(); openGate(); });
